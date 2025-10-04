@@ -1,0 +1,70 @@
+-- Hub Andy67 funcional
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Crear ScreenGui y asegurarse que esté en PlayerGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "andy67Hub"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- Crear Frame principal
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 300, 0, 200)
+frame.Position = UDim2.new(0.5, -150, 0.5, -100)
+frame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+
+-- Título
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 50)
+title.Position = UDim2.new(0, 0, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "Andy67 Hub"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.SourceSansBold
+title.TextScaled = true
+title.Parent = frame
+
+-- Función para duplicar items
+local function duplicateItem(itemName)
+    local backpack = player:WaitForChild("Backpack")
+    local character = player.Character
+    if not character then return end
+
+    local item = character:FindFirstChild(itemName) or backpack:FindFirstChild(itemName)
+    if item then
+        local clone = item:Clone()
+        clone.Parent = backpack
+        print(itemName .. " duplicado!")
+    else
+        warn(itemName .. " no encontrado en mano")
+    end
+end
+
+-- Botón SPAWN Cerebro
+local spawnCerebro = Instance.new("TextButton")
+spawnCerebro.Size = UDim2.new(0.8, 0, 0, 40)
+spawnCerebro.Position = UDim2.new(0.1, 0, 0.4, 0)
+spawnCerebro.Text = "SPAWN Cerebro"
+spawnCerebro.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+spawnCerebro.TextColor3 = Color3.fromRGB(255, 255, 255)
+spawnCerebro.Parent = frame
+
+spawnCerebro.MouseButton1Click:Connect(function()
+    duplicateItem("Cerebro")
+end)
+
+-- Botón SPAWN Planta
+local spawnPlanta = Instance.new("TextButton")
+spawnPlanta.Size = UDim2.new(0.8, 0, 0, 40)
+spawnPlanta.Position = UDim2.new(0.1, 0, 0.6, 0)
+spawnPlanta.Text = "SPAWN Planta"
+spawnPlanta.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+spawnPlanta.TextColor3 = Color3.fromRGB(255, 255, 255)
+spawnPlanta.Parent = frame
+
+spawnPlanta.MouseButton1Click:Connect(function()
+    duplicateItem("Planta")
+end)
